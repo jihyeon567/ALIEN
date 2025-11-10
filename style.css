@@ -1,0 +1,323 @@
+@font-face {
+  font-family: "RoundedFixedsys";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+* {
+  font-family: RoundedFixedsys;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+body {
+  background-color: #000000;
+  color: #fff;
+}
+[hidden] {
+  display: none !important;
+}
+
+.loading_container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative; /* [유지/확인] 버튼 절대 위치 기준점을 위해 필요 */
+}
+.loading_container:before {
+  content: "";
+  width: 595px;
+  height: 46px;
+  border: 5px solid #fff;
+  margin-bottom: 8px;
+}
+.loading_video {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 605px;
+  height: 262px;
+  border: 5px solid #fff;
+}
+.loading_video video {
+  width: 433px;
+}
+
+.loading_text {
+  margin-top: 72px;
+  text-align: center;
+  font-size: 32px;
+  padding-right: 0.25rem;
+}
+.typing-cursor {
+  display: inline-block;
+  border-right: 3px solid currentColor;
+  animation: blink 0.7s step-end infinite;
+}
+
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: currentColor;
+  }
+}
+
+/* ------------------------------- */
+/* [수정 및 추가] 건너뛰기 버튼 스타일 */
+/* ------------------------------- */
+#skipButton {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 10px 20px;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 1000; /* 다른 요소 위에 확실히 표시되도록 z-index 추가 */
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#skipButton:hover {
+  background-color: #fff;
+  color: #000;
+}
+/* ------------------------------- */
+/* 건너뛰기 버튼 스타일 끝 */
+/* ------------------------------- */
+
+.suspect_container {
+  width: 100%;
+  min-height: 100%;
+  background-image: url(./assets/SuspectBackground.png);
+  background-size: 100%;
+  padding: 250px 0 315px;
+}
+.suspect_container > h1 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 94px;
+}
+.suspect_container ul li {
+  list-style: none;
+}
+.suspect_list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2칸 */
+  gap: 86px 160px; /* 간격 */
+  width: 300px;
+  width: 1420px;
+  margin: 0 auto;
+}
+.suspect_list > li {
+  cursor: pointer;
+  transition: opacity 0.3s;
+  -webkit-transition: opacity 0.3s;
+}
+.suspect_list > li:hover {
+  opacity: 0.8;
+}
+.suspect_list > li:active {
+  opacity: 1;
+}
+
+.suspect_card {
+  background: #000;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  padding: 20px;
+
+  transition: all 0.3s;
+  -webkit-transition: all 0.3s;
+}
+
+.suspect_profile {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2칸 */
+  height: 300px;
+}
+
+.suspect_img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #121212;
+  border: 1px solid #fff;
+  border-radius: 10px;
+}
+
+.suspect_info {
+  border: 1px solid #fff;
+  border-radius: 10px;
+}
+
+.suspect_info li {
+  border-top: 1px solid #fff;
+  min-height: 32px;
+  line-height: 31px;
+  padding: 0px 16px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.suspect_name {
+  padding: 12px 16px;
+  font-size: 36px;
+  font-weight: 400;
+  min-height: 71px;
+}
+
+.suspect_comment {
+  text-align: center;
+  font-size: 25px;
+  padding: 17px;
+  font-weight: 500;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  margin-top: -1px;
+}
+
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  visibility: hidden;
+  opacity: 0;
+
+  transition: all 0.3s;
+  -webkit-transition: all 0.3s;
+}
+.popup.open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.suspect_popup {
+  background: #c1c1c1;
+  color: #000000;
+  padding: 34px 74px 25px;
+  text-align: center;
+}
+
+.suspect_popup h1 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 33px;
+}
+
+.suspect_popup a {
+  font-size: 32px;
+  font-weight: 400;
+  color: currentColor;
+  text-underline-position: under;
+}
+
+.suspect_popup_content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+}
+
+.suspect_modal_img {
+  filter: invert(1);
+}
+
+.suspect_modal_buttons {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 60px;
+  padding-right: 50px;
+}
+
+.suspect_modal_buttons button {
+  font-size: 32px;
+  font-weight: 400;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding-left: 28px;
+}
+
+.suspect_modal_buttons button.hover {
+  background-image: url(./assets/arrow.png);
+  background-repeat: no-repeat;
+  background-position: left center;
+}
+
+.result_container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url(./assets/ResultBackground.png);
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.result_message {
+  font-size: 36px;
+  font-weight: 400;
+  text-align: center;
+  color: #fff;
+  min-height: 1em;
+}
+
+.result_suspect {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate3d(-100%, -50%, 0) rotate(0deg);
+  -webkit-transform: translate3d(-100%, -50%, 0) rotate(0deg);
+  transform-origin: center;
+  animation: floatRotate 6s linear infinite;
+  -webkit-animation: floatRotate 6s linear infinite;
+  animation-delay: 0s;
+  animation-iteration-count: 1;
+}
+
+@keyframes floatRotate {
+  0% {
+    transform: translate3d(-100%, -50%, 0) rotate(0deg);
+    left: 0;
+  }
+  100% {
+    transform: translate3d(0, -50%, 0) rotate(540deg);
+    left: 100%;
+  }
+}
+@-webkit-keyframes floatRotate {
+  0% {
+    transform: translate3d(-100%, -50%, 0) rotate(0deg);
+    left: 0;
+  }
+  100% {
+    transform: translate3d(0, -50%, 0) rotate(540deg);
+    left: 100%;
+  }
+}

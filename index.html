@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>외계인</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="loading_container">
+      <div class="loading_video">
+        <video loop muted autoplay playsinline>
+          <source src="./assets/loading.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="loading_text">
+        <div id="caption" class="typing-cursor"></div>
+      </div>
+      <button type="button" id="skipButton">SKIP &gt;</button>
+    </div>
+
+    <div class="suspect_container" hidden>
+      <h1>[ SUSPECT ]</h1>
+      <ul class="suspect_list">
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="요다">
+                <img src="./assets/suspect_01.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">YODA</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>미상</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>지혜롭고 장난기 있음</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>포스 및 광선검 사용</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>높음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>명상과 자연을 좋아함</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">Do. Or do not. There is no try.</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="멘티스">
+                <img src="./assets/suspect_02.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">MANTIS</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>셀레스티얼 혼혈</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>순수하고 감정적이며 눈물이 많음</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>타인의 감정을 감지하고 조종함</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>높음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>스스로를 벼룩에 비유</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">I can feel your feeling.</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="베놈">
+                <img src="./assets/suspect_03.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">VENOM</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>심비오트(외계 기생체)</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>거칠고 본능적이지만 의외로 도덕적</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>숙주와 결합해 초인적 능력 부여</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>중립-위험(숙주에 따라 다름)</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>치킨과 초콜릿을 진심으로 좋아함</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">We are Venom.</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="미니언즈">
+                <img src="./assets/suspect_04.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">MINIONS</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>미확인 단세포 기원 생명체</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>단순하고 유쾌하며 실수를 자주 함</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>포스 및 광선검 사용</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>매우 높음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>실제 설정상 모두 남자이다</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">Banana!!</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="제노모프">
+                <img src="./assets/suspect_05.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">XENOMORPH</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★★★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>제노모프</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>감정이 없으며 생존 본능이 강함</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>산성 혈액,</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>매우 낮음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>입 속에 작은 입이 또 있다</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">.......</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="우는 천사">
+                <img src="./assets/suspect_06.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">WEEPING ANGEL</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>양자생명체</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>침착하고 조용함</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>접촉 시 과거로 이동시킴</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>낮음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>사진 안에서도 움직일 수 있음</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">Don’t blink. blink and you’re dead</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="달렉 섹">
+                <img src="./assets/suspect_07.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">DALEK SEC</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★★★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>달렉</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>오만하고 폭력적</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>무기 적응, 시간 조작, 광선 등</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>매우 낮음</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>다른 종족은 모두 열등하다고 생각</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">EXTERMINATE!(말살해라!)</p>
+          </div>
+        </li>
+        <li>
+          <div class="suspect_card">
+            <div class="suspect_profile">
+              <div class="suspect_img" data-suspect-name="그루트">
+                <img src="./assets/suspect_08.png" />
+              </div>
+              <div class="suspect_info">
+                <h1 class="suspect_name">GROOT</h1>
+                <ul>
+                  <li>
+                    <span>위험도</span>
+                    <span>★★</span>
+                  </li>
+                  <li></li>
+                  <li>
+                    <span>종족:</span>
+                    <span>플로라 콜로서스</span>
+                  </li>
+                  <li>
+                    <span>성격:</span>
+                    <span>따뜻하고 충직함</span>
+                  </li>
+                  <li>
+                    <span>능력:</span>
+                    <span>식물체 기반, 강력한 재생력</span>
+                  </li>
+                  <li>
+                    <span>인간 친화도:</span>
+                    <span>보통</span>
+                  </li>
+                  <li>
+                    <span>TMI:</span>
+                    <span>그루트는 맥주 재료이다</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="suspect_comment">I am groot</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="result_container" hidden>
+      <div class="result_message typing-cursor"></div>
+      <div class="result_suspect">
+        <img src="./assets/suspect_01.png" />
+      </div>
+    </div>
+
+    <div class="popup">
+      <div class="suspect_popup">
+        <h1>[ CRIMINAL...? ]</h1>
+        <div class="suspect_popup_content">
+          <div class="suspect_modal_img">
+            <img src="./assets/suspect_01.png" />
+          </div>
+          <div class="suspect_modal_buttons">
+            <button type="button" class="hover" id="submit">YES</button>
+            <button type="button" id="cancel">NO</button>
+          </div>
+        </div>
+        <a href="https://www.starwars.com/" target="_blank">+ information</a>
+      </div>
+    </div>
+  </body>
+</html>
